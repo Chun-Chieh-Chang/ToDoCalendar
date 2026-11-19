@@ -2,7 +2,12 @@ import { format } from 'date-fns';
 import { storageService } from '../../../services/storage';
 
 export const exportDataWithDialog = async (forceDownload = false) => {
-    const jsonStr = await storageService.exportData();
+    let jsonStr: string;
+    try {
+        jsonStr = await storageService.exportData();
+    } catch (err: any) {
+        throw new Error(`取得備份資料失敗：${err.message}`);
+    }
     const timestamp = format(new Date(), 'yyyyMMdd_HHmmss');
     const defaultFilename = `ToDoCalendar_Backup_${timestamp}.json`;
 
@@ -49,14 +54,18 @@ export const exportDataWithDialog = async (forceDownload = false) => {
     }
 
     // 3. 傳統下載模式 (Fallback for Safari/Firefox/Mobile)
-    const blob = new Blob([jsonStr], { type: 'application/json' });
-    const href = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = href;
-    link.download = defaultFilename;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(href);
-    return { success: true, method: 'download' };
+    try {
+        const blob = new Blob([jsonStr], { type: 'application/json' });
+        const href = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = href;
+        link.download = defaultFilename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(href);
+        return { success: true, method: 'download' };
+    } catch (err: any) {
+        throw new Error(`檔案下載失敗：${err.message}`);
+    }
 };

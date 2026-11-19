@@ -48,6 +48,10 @@ const Settings = ({
         } else if (result.method !== 'download') {
           alert(t('exportDone'));
         }
+      } else if (result.canceled) {
+        alert(t('exportCanceled'));
+      } else {
+        alert(t('exportFailed'));
       }
     } catch (err: any) {
       alert(`${t('exportFailed')}: ${err.message}`);

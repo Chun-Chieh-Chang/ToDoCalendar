@@ -4,6 +4,11 @@
 ### 原子提交紀錄
 - `fix(backup)`：**RCA** — 桌面版備份匯出透過 Electron `dialog.showSaveDialog(mainWindow, ...)` 儲存，`mainWindow` 若未就緒或已銷毀時會拋出未捕獲異常，IPC 處理器沒有 try-catch 導致 renderer 進程收不到回應，備份看似點擊後無反應（無法存檔）。此外 `exportUtils.ts` 在 Electron 儲存失敗時沒有回退機制，使用者完全無法存下備份。**CAPA** — (1) `electron/main.cjs` 將 `save-export-file` 整個 handler 包入 try-catch，所有異常皆回傳 `{ success: false, error: "..." }` 給前端；(2) `exportUtils.ts` 新增 `forceDownload` 參數，Electron 儲存失敗時自動回退到瀏覽器下載模式（Blob + `<a download>`)；(3) `Settings.tsx` 在數據標籤頁新增「強制使用瀏覽器下載模式」切換開關（僅 Electron 顯示），使用者可手動跳過原生對話框；(4) `i18n.ts` 新增 zh-TW/en 翻譯。驗證：86 測試全過、tsc 0、lint 0、build 成功。
 
+## [2026-11-19b] Strengthen Web Backup Error Handling & User Feedback
+
+### 原子提交紀錄
+- `fix(backup)`：**RCA** — GitHub Pages 網頁版點擊「立即備份數據」完全無反應：(1) `storageService.exportData()` 若拋出異常沒有被捕獲；(2) 傳統下載模式（Blob + `<a download>`）若失敗沒有錯誤回饋；(3) `result.canceled` 情況下沒有任何 alert，使用者覺得「點了沒反應」。**CAPA** — (1) `exportUtils.ts` 將 `storageService.exportData()` 和傳統下載模式都包入 try-catch，失敗時拋出明確錯誤訊息；(2) `Settings.tsx` 處理 `result.canceled` 顯示「已取消匯出」，所有非成功情況都有 alert 回饋；(3) `i18n.ts` 新增 `exportCanceled` 翻譯鍵。
+
 ### 原子提交紀錄
 - `fix(calendar)`：**RCA** — 月曆日期格的任務預覽 pill 文字被垂直截半：`.task-preview` 以 `max-height: 60px` 限高（設計前提為單行 pill：2 × ~27px + 6px gap），但 `.task-time` 設為 `display: block` 使含時間的任務 pill 變成兩行（~44px），兩顆 pill 加 gap ≈ 94px 超出限高，`overflow: hidden` 將第二顆從字形中間截斷（截圖：「14:00」可見、其下「品檢員面談」被切半）。**CAPA** — `.task-time` 改為 inline 前綴（`display: inline; margin-right: 6px`，移除 `margin-bottom`），pill 恢復單行「14:00 品檢員面談…」格式；`.task-preview-item` 補 `line-height: 1.4` 使 pill 高度可預期（13px × 1.4 + 8px padding = ~26px，兩顆 + gap = 58px ≤ 60px 限高）；水平過長沿用既有 `text-overflow: ellipsis`；CSS 註解寫明單行不變式防回歸。行為不變：仍顯示前 2 筆、超過以 `+N` 徽章提示、480px 以下照舊隱藏預覽。驗證：85 測試全過、lint 0 問題、`vite build` 成功。
 
