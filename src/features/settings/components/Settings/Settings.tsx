@@ -24,6 +24,7 @@ const Settings = ({
   const t = useTranslation(language);
   const [activeTab, setActiveTab] = useState<'general' | 'data'>('general');
   const [dataPath, setDataPath] = useState<string | null>(null);
+  const [forceDownload, setForceDownload] = useState(false);
 
   useEffect(() => {
     if (isOpen && typeof (window as any).electronAPI !== 'undefined') {
@@ -40,7 +41,7 @@ const Settings = ({
 
   const handleExport = async () => {
     try {
-      const result = await exportDataWithDialog();
+      const result = await exportDataWithDialog(forceDownload);
       if (result.success) {
         if (result.filePath) {
           alert(`${t('exportSuccess')}: ${result.filePath}`);
@@ -163,6 +164,25 @@ const Settings = ({
                     <i className="ri-upload-cloud-2-line"></i> {t('restoreNow')}
                   </button>
                 </div>
+                {typeof (window as any).electronAPI !== 'undefined' && (
+                  <div className="setting-item">
+                    <label>{t('forceDownloadLabel')}</label>
+                    <input
+                      type="checkbox"
+                      checked={forceDownload}
+                      onChange={(e) => setForceDownload(e.target.checked)}
+                      style={{
+                        width: 20,
+                        height: 20,
+                        marginLeft: 8,
+                        cursor: 'pointer'
+                      }}
+                    />
+                    <span style={{ fontSize: 12, color: 'var(--text-secondary)' }}>
+                      {t('forceDownloadDesc')}
+                    </span>
+                  </div>
+                )}
               </div>
 
               {typeof (window as any).electronAPI !== 'undefined' && (

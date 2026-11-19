@@ -93,6 +93,8 @@ export const translations = {
     tabGeneral: '常規',
     tabData: '數據',
     finish: '完成',
+    forceDownloadLabel: '強制使用瀏覽器下載模式',
+    forceDownloadDesc: '開啟後，匯出時將跳過原生檔案對話框，直接以瀏覽器下載儲存備份',
 
     // 主畫面與系統訊息
     addTaskTooltip: '隨時隨地快速建立新任務 (N)',
@@ -343,6 +345,8 @@ export const translations = {
     tabGeneral: 'General',
     tabData: 'Data',
     finish: 'Done',
+    forceDownloadLabel: 'Force browser download mode',
+    forceDownloadDesc: 'When enabled, exports will skip the native file dialog and save the backup directly via browser download',
 
     // Main screen & system messages
     addTaskTooltip: 'Quickly create a new task anytime (N)',
