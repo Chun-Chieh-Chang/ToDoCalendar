@@ -30,6 +30,7 @@ html, body {
    ============================================ */
 .sidebar {
   width: 300px;
+  flex-shrink: 0;
   /* Adjusted for Golden Ratio on standard widths */
   background-color: var(--sidebar-bg);
   color: var(--text-primary);
@@ -48,33 +49,41 @@ html, body {
   box-shadow: none;
 }
 
-/* 漢堡選單按鈕 */
+/* 側邊欄邊緣收合/展開把手 */
 .sidebar-toggle {
   position: fixed;
-  top: 16px;
-  left: 16px;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
   z-index: 200;
-  width: 44px;
-  height: 44px;
+  width: 24px;
+  height: 64px;
+  padding: 0;
   border: none;
-  border-radius: 12px;
+  border-radius: 0 14px 14px 0;
   background: var(--surface-color);
-  color: var(--text-primary);
-  box-shadow: var(--neu-inset);
+  color: var(--text-secondary);
+  box-shadow: 4px 0 12px -2px var(--neu-shadow-dark);
   display: flex;
   align-items: center;
   justify-content: center;
+  font-size: 18px;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: left 0.5s cubic-bezier(0.4, 0, 0.2, 1), width 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sidebar-toggle.sidebar-toggle--open {
+  left: 300px;
 }
 
 .sidebar-toggle:hover {
+  width: 28px;
   color: var(--primary-color);
-  box-shadow: var(--neu-raised-sm);
+  box-shadow: 6px 0 16px -2px var(--neu-shadow-dark);
 }
 
 .sidebar-toggle:active {
-  box-shadow: var(--neu-pressed-fill);
+  box-shadow: var(--neu-inset-sm);
 }
 
 /* 側邊欄遮罩層 */
@@ -218,70 +227,6 @@ html, body {
   border-radius: var(--neu-radius);
   box-shadow: var(--neu-raised-sm);
   transition: box-shadow 0.25s ease;
-}
-
-/* ============================================
-   Sidebar Styles
-   ============================================ */
-.sidebar {
-  width: 300px;
-  /* Adjusted for Golden Ratio on standard widths */
-  background-color: var(--sidebar-bg);
-  color: var(--text-primary);
-  display: flex;
-  flex-direction: column;
-  border-right: none;
-  box-shadow: 6px 0 16px -6px var(--neu-shadow-dark);
-  z-index: 100;
-  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* 側邊欄隱藏狀態 */
-.sidebar-hidden {
-  width: 0;
-  overflow: hidden;
-  box-shadow: none;
-}
-
-/* 漢堡選單按鈕 */
-.sidebar-toggle {
-  position: fixed;
-  top: 16px;
-  left: 16px;
-  z-index: 200;
-  width: 44px;
-  height: 44px;
-  border: none;
-  border-radius: 12px;
-  background: var(--surface-color);
-  color: var(--text-primary);
-  box-shadow: var(--neu-inset);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all 0.25s ease;
-}
-
-.sidebar-toggle:hover {
-  color: var(--primary-color);
-  box-shadow: var(--neu-raised-sm);
-}
-
-.sidebar-toggle:active {
-  box-shadow: var(--neu-pressed-fill);
-}
-
-/* 側邊欄遮罩層 */
-.sidebar-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.3);
-  z-index: 90;
-  backdrop-filter: blur(2px);
 }
 
 /* 備份按鈕 */

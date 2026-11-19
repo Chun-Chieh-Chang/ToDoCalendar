@@ -1,4 +1,9 @@
 
+## [2026-11-19e] Edge-Docked Collapsible Sidebar Handle (Fix Year Selector Overlap)
+
+### 原子提交紀錄
+- `fix(layout)`：**RCA** — 桌面版隱藏側邊欄時，`.sidebar-toggle` 採 `position: fixed; top: 16px; left: 16px; width: 44px; height: 44px;`，與 `.main-content`（`padding: 32px 40px`）左上角的 `.year-select` 重疊；此外 `App.css` 內有重複定義的 `.sidebar` / `.sidebar-toggle` / `.sidebar-overlay` 區塊。**CAPA** — (1) 將 `.sidebar-toggle` 改為貼齊左緣的隱藏式收合把手（`top: 50%; left: 0; transform: translateY(-50%); width: 24px; height: 64px; border-radius: 0 14px 14px 0;`），展開時透過 `.sidebar-toggle--open` 平滑移動至 `left: 300px` 並切換 `<` / `>` 箭頭圖示，完全不佔用或遮擋 `.calendar-header` 空間；(2) `.sidebar` 補上 `flex-shrink: 0` 確保展開寬度精準對齊 `300px`；(3) 移除 `App.css` 中重複的側邊欄樣式區塊。
+
 ## [2026-11-19d] Complete Restore Button Styling + Fix i18n Duplicate Keys
 
 ### 原子提交紀錄

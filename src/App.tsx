@@ -419,14 +419,15 @@ const App = () => {
 
   return (
     <div className="app" data-theme={state.settings.theme}>
-      {/* 漢堡選單按鈕 - 切換側邊欄顯示/隱藏（側邊欄隱藏時才顯示） */}
-      {!isMobile && !showSidebar && (
+      {/* 側邊欄收合/展開把手 - 貼齊側邊欄/視窗左緣 */}
+      {!isMobile && (
         <button
-          className="sidebar-toggle"
+          className={`sidebar-toggle ${showSidebar ? 'sidebar-toggle--open' : ''}`}
           onClick={toggleSidebar}
-          title={translate('showSidebar')}
+          title={showSidebar ? translate('hideSidebar') : translate('showSidebar')}
+          aria-label={showSidebar ? translate('hideSidebar') : translate('showSidebar')}
         >
-          <i className="ri-menu-line"></i>
+          <i className={showSidebar ? 'ri-arrow-left-s-line' : 'ri-arrow-right-s-line'}></i>
         </button>
       )}
 
