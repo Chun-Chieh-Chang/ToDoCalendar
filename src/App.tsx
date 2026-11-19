@@ -386,12 +386,12 @@ const App = () => {
 
   return (
     <div className="app" data-theme={state.settings.theme}>
-      {/* 漢堡選單按鈕 - 切換側邊欄顯示/隱藏 */}
-      {!isMobile && (
+      {/* 漢堡選單按鈕 - 切換側邊欄顯示/隱藏（側邊欄隱藏時才顯示） */}
+      {!isMobile && !showSidebar && (
         <button
           className="sidebar-toggle"
           onClick={toggleSidebar}
-          title={showSidebar ? translate('hideSidebar') : translate('showSidebar')}
+          title={translate('showSidebar')}
         >
           <i className="ri-menu-line"></i>
         </button>

@@ -9,6 +9,11 @@
 ### 原子提交紀錄
 - `feat(sidebar)`：**RCA** — 側邊欄在大型螢幕下預設可見，佔用螢幕空間；備份按鈕位於設定視窗內，需要進入設定頁才可使用，不夠直覺。**CAPA** — (1) 新增 `showSidebar` state，側邊欄預設隱藏，使用 `sidebar-hidden` CSS class 控制寬度，點擊漢堡選單按鈕可彈出，點擊遮罩層或按鈕可關閉；(2) 在主標題列右側添加備份按鈕，直接呼叫 `handleExport` 函數，無需進入設定頁；(3) 新增 `showSidebar` / `hideSidebar` 翻譯鍵；(4) 更新 DEV_LOG.md。
 
+## [2026-12-XX] Fix Page Height & Sidebar Toggle Overlap
+
+### 原子提交紀錄
+- `feat(layout)`：**RCA** — 頁面未填滿瀏覽器視窗（高度不足），且側邊欄顯示時漢堡按鈕仍可見與側邊欄重疊。**CAPA** — (1) `html, body` 新增 `height: 100%, margin: 0, overflow: hidden`，確保螢幕無滾動條；`.app` 改為 `height: 100vh` 填滿全屏；`.main-content` 已有 `flex: 1` 填充剩餘空間；(2) 漢堡選單按鈕改為 `!isMobile && !showSidebar` 才能顯示，側邊欄顯示時自動隱藏，避免與選單重疊；(3) 更新 DEV_LOG.md。
+
 ## [2026-11-19] Fix Backup Export Failure + Add Force Download Fallback
 
 ### 原子提交紀錄
