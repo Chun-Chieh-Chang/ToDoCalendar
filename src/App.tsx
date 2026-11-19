@@ -19,6 +19,7 @@ import TaskListView from './features/tasks/components/TaskListView/TaskListView'
 import AppGuide from './features/guide/components/AppGuide/AppGuide';
 import Dashboard from './features/dashboard/components/Dashboard/Dashboard';
 import { exportDataWithDialog } from './features/settings/utils/exportUtils';
+import { storageService } from './services/storage';
 import './App.css';
 
 const App = () => {
@@ -73,6 +74,38 @@ const App = () => {
     } catch (err: any) {
       alert(`${translate('exportFailed')}: ${err.message}`);
     }
+  };
+
+  // 還原備份數據
+  const handleImport = async () => {
+    if (!confirm(translate('importConfirm'))) return;
+
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = 'application/json';
+    input.onchange = async (e: any) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = async (event) => {
+        if (event.target?.result) {
+          try {
+            const result = await storageService.importData(event.target.result as string);
+            if (result) {
+              alert(translate('importSuccess'));
+              window.location.reload();
+            } else {
+              alert(translate('importFailed'));
+            }
+          } catch (err: any) {
+            alert(`${translate('importFailed')}: ${err.message}`);
+          }
+        }
+      };
+      reader.readAsText(file);
+    };
+    input.click();
   };
 
   // 檢查提醒
@@ -589,6 +622,9 @@ const App = () => {
               </button>
               <button className="action-btn btn-export" onClick={handleExport} title={translate('backupNow')}>
                 <i className="ri-download-cloud-2-line"></i>
+              </button>
+              <button className="action-btn btn-export btn-restore" onClick={handleImport} title={translate('restoreNow')}>
+                <i className="ri-upload-cloud-2-line"></i>
               </button>
             </div>
           </header>
