@@ -38,6 +38,66 @@ body {
   transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+/* 側邊欄隱藏狀態 */
+.sidebar-hidden {
+  width: 0;
+  overflow: hidden;
+  box-shadow: none;
+}
+
+/* 漢堡選單按鈕 */
+.sidebar-toggle {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 200;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 12px;
+  background: var(--surface-color);
+  color: var(--text-primary);
+  box-shadow: var(--neu-inset);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.sidebar-toggle:hover {
+  color: var(--primary-color);
+  box-shadow: var(--neu-raised-sm);
+}
+
+.sidebar-toggle:active {
+  box-shadow: var(--neu-pressed-fill);
+}
+
+/* 側邊欄遮罩層 */
+.sidebar-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 90;
+  backdrop-filter: blur(2px);
+}
+
+/* 備份按鈕 */
+.btn-export {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.btn-export i {
+  font-size: 18px;
+}
+
 .sidebar-top {
   padding: var(--space-xl) var(--space-lg) var(--space-lg);
   display: flex;

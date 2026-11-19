@@ -4,6 +4,11 @@
 ### 原子提交紀錄
 - `fix(backup)`：**RCA** — GitHub Pages 網頁版點擊「立即備份數據」後，即使在 Chrome「另存為」對話框中點擊「存檔」，仍顯示「已取消匯出」。根因是 `showSaveFilePicker`（File System Access API）在 GitHub Pages / github.io 網域下可能會異常拋出 `AbortError`，導致代碼誤判為使用者取消。**CAPA** — 移除 `showSaveFilePicker`，網頁版直接使用傳統 `<a download>` 下載方式，這是跨瀏覽器最可靠的檔案下載機制，不會出現誤判取消的情況。
 
+## [2026-12-XX] Sidebar Toggle + Move Backup Button to Top
+
+### 原子提交紀錄
+- `feat(sidebar)`：**RCA** — 側邊欄在大型螢幕下預設可見，佔用螢幕空間；備份按鈕位於設定視窗內，需要進入設定頁才可使用，不夠直覺。**CAPA** — (1) 新增 `showSidebar` state，側邊欄預設隱藏，使用 `sidebar-hidden` CSS class 控制寬度，點擊漢堡選單按鈕可彈出，點擊遮罩層或按鈕可關閉；(2) 在主標題列右側添加備份按鈕，直接呼叫 `handleExport` 函數，無需進入設定頁；(3) 新增 `showSidebar` / `hideSidebar` 翻譯鍵；(4) 更新 DEV_LOG.md。
+
 ## [2026-11-19] Fix Backup Export Failure + Add Force Download Fallback
 
 ### 原子提交紀錄

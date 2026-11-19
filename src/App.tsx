@@ -48,6 +48,32 @@ const App = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [remindedKeys] = useState(() => new Set<string>());
+  const [showSidebar, setShowSidebar] = useState(false);
+
+  // 切換側邊欄顯示/隱藏
+  const toggleSidebar = () => {
+    setShowSidebar(!showSidebar);
+  };
+
+  // 備份數據
+  const handleExport = async () => {
+    try {
+      const result = await exportDataWithDialog();
+      if (result.success) {
+        if (result.filePath) {
+          alert(`${translate('exportSuccess')}: ${result.filePath}`);
+        } else if (result.method !== 'download') {
+          alert(translate('exportDone'));
+        }
+      } else if (result.canceled) {
+        alert(translate('exportCanceled'));
+      } else {
+        alert(translate('exportFailed'));
+      }
+    } catch (err: any) {
+      alert(`${translate('exportFailed')}: ${err.message}`);
+    }
+  };
 
   // 檢查提醒
   useEffect(() => {
@@ -360,9 +386,25 @@ const App = () => {
 
   return (
     <div className="app" data-theme={state.settings.theme}>
-      {/* 左側導航欄 - 僅在非手機版顯示 */}
+      {/* 漢堡選單按鈕 - 切換側邊欄顯示/隱藏 */}
       {!isMobile && (
-        <aside className="sidebar">
+        <button
+          className="sidebar-toggle"
+          onClick={toggleSidebar}
+          title={showSidebar ? translate('hideSidebar') : translate('showSidebar')}
+        >
+          <i className="ri-menu-line"></i>
+        </button>
+      )}
+
+      {/* 側邊欄遮罩層 */}
+      {showSidebar && !isMobile && (
+        <div className="sidebar-overlay" onClick={toggleSidebar}></div>
+      )}
+
+      {/* 左側導航欄 - 預設隱藏，點擊漢堡選單彈出 */}
+      {!isMobile && (
+        <aside className={`sidebar ${!showSidebar ? 'sidebar-hidden' : ''}`}>
           <div className="sidebar-top">
             <div className="logo">
               <i className="ri-calendar-todo-fill"></i>
@@ -544,6 +586,9 @@ const App = () => {
             <div className="header-actions">
               <button className="action-btn btn-today" onClick={handleTodayClick}>
                 <i className="ri-focus-3-line"></i> {translate('today')}
+              </button>
+              <button className="action-btn btn-export" onClick={handleExport} title={translate('backupNow')}>
+                <i className="ri-download-cloud-2-line"></i>
               </button>
             </div>
           </header>
