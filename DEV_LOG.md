@@ -1,4 +1,9 @@
 
+## [2026-11-19d] Complete Restore Button Styling + Fix i18n Duplicate Keys
+
+### 原子提交紀錄
+- `fix(import)`：**RCA** — (1) 前次提交（8b2ae16）已加入還原按鈕 JSX 與翻譯鍵，但 `.btn-restore` CSS 未寫入，按鈕僅继承 `.action-btn` 外觀且無 hover 回饋；(2) 補上樣式後實測發現 hover 仍失效：`main.tsx` 先 import App（含 App.css）再 import `index.css`，cascade 中較晚的 `.action-btn` / `.action-btn:hover` 覆蓋同 specificity 的 `.btn-restore` 規則；(3) `i18n.ts` zh-TW 與 en 區塊各有一組重複的 `importConfirm` / `importSuccess` 鍵（前次編輯殘留），觸發 TS1117 使 CI type check 失敗。**CAPA** — (1) 於 App.css 第二個「備份按鈕」區塊後補上 `.btn-restore` 完整樣式；(2) 選擇器提高 specificity 為 `.action-btn.btn-restore`（含 `:hover` 與 `i`），不動全域 import 順序以控制影響範圍；(3) 刪除兩組重複鍵（保留首次出現者）。驗證：tsc 0、lint 0、86 測試全過、build 成功；瀏覽器實測 hover 背景轉 `--primary-color`、圖示轉白、完整匯入流程（confirm → 選檔 → importData → reload）兩次皆成功，匯出 blob 內容含 tasks/settings/version/exportDate 且檔名格式正確；測試後已匯入歡迎任務還原測試環境。
+
 ## [2026-11-19c] Fix Web Backup Cancel-on-Save Issue
 
 ### 原子提交紀錄

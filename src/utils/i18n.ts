@@ -98,8 +98,6 @@ export const translations = {
     forceDownloadDesc: '開啟後，匯出時將跳過原生檔案對話框，直接以瀏覽器下載儲存備份',
     showSidebar: '顯示側邊欄',
     hideSidebar: '隱藏側邊欄',
-    importConfirm: '匯入數據將會覆蓋目前的任務與設定，確定要繼續嗎？',
-    importSuccess: '匯入成功！頁面將重新載入以應用變更。',
 
     // 主畫面與系統訊息
     addTaskTooltip: '隨時隨地快速建立新任務 (N)',
@@ -355,8 +353,6 @@ export const translations = {
     forceDownloadDesc: 'When enabled, exports will skip the native file dialog and save the backup directly via browser download',
     showSidebar: 'Show Sidebar',
     hideSidebar: 'Hide Sidebar',
-    importConfirm: 'Importing will overwrite all current tasks and settings. Continue?',
-    importSuccess: 'Import successful! Reloading page to apply changes.',
 
     // Main screen & system messages
     addTaskTooltip: 'Quickly create a new task anytime (N)',
