@@ -1,4 +1,9 @@
 
+## [2026-11-19c] Fix Web Backup Cancel-on-Save Issue
+
+### 原子提交紀錄
+- `fix(backup)`：**RCA** — GitHub Pages 網頁版點擊「立即備份數據」後，即使在 Chrome「另存為」對話框中點擊「存檔」，仍顯示「已取消匯出」。根因是 `showSaveFilePicker`（File System Access API）在 GitHub Pages / github.io 網域下可能會異常拋出 `AbortError`，導致代碼誤判為使用者取消。**CAPA** — 移除 `showSaveFilePicker`，網頁版直接使用傳統 `<a download>` 下載方式，這是跨瀏覽器最可靠的檔案下載機制，不會出現誤判取消的情況。
+
 ## [2026-11-19] Fix Backup Export Failure + Add Force Download Fallback
 
 ### 原子提交紀錄

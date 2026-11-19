@@ -32,28 +32,7 @@ export const exportDataWithDialog = async (forceDownload = false) => {
         }
     }
 
-    // 2. 網頁版：嘗試使用現代 File System Access API (支援 Chrome/Edge)
-    if ('showSaveFilePicker' in window) {
-        try {
-            const handle = await (window as any).showSaveFilePicker({
-                suggestedName: defaultFilename,
-                types: [{
-                    description: 'JSON Files',
-                    accept: { 'application/json': ['.json'] },
-                }],
-            });
-            const writable = await handle.createWritable();
-            await writable.write(jsonStr);
-            await writable.close();
-            return { success: true };
-        } catch (err: any) {
-            if (err.name === 'AbortError') return { success: false, canceled: true };
-            console.error('File System Access API failed:', err);
-            // 失敗則繼續執行下方的傳統下載模式
-        }
-    }
-
-    // 3. 傳統下載模式 (Fallback for Safari/Firefox/Mobile)
+    // 3. 傳統下載模式 (Web / Safari / Firefox / Mobile / GitHub Pages)
     try {
         const blob = new Blob([jsonStr], { type: 'application/json' });
         const href = URL.createObjectURL(blob);
