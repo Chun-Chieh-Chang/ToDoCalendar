@@ -1,4 +1,9 @@
 
+## [2026-11-28] Local Cleanup Audit (Dead Code & Stale Files)
+
+### 原子提交紀錄
+- `chore(cleanup)`：**RCA** — 執行全專案靜態掃描（未使用匯出、i18n 鍵、CSS 類別與本地資料夾盤點），確認程式碼庫整體相當乾淨（200 個 i18n 鍵與 `App.css` 類別皆 0 遺留），僅 `src/types/index.ts` 殘留未被引用的 `CalendarDay` 介面，以及本機殘留舊的 `backup/todo_calendar_backup.json` 與 `.claude/launch.json`。**CAPA** — 移除 `CalendarDay` 介面，並依使用者確認刪除 `backup/` 與 `.claude/`。驗證：測試 86/86、tsc 0、lint 0、build 成功。
+
 ## [2026-11-19e] Edge-Docked Collapsible Sidebar Handle (Fix Year Selector Overlap)
 
 ### 原子提交紀錄
