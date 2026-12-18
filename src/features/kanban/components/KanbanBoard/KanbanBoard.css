@@ -1,55 +1,54 @@
 .kanban-board {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+    gap: 16px;
     height: 100%;
-    padding: 10px;
+    padding: 4px 0;
     background: transparent;
     overflow-x: auto;
 }
 
-/* Columns are recessed lanes; the task cards inside stay raised */
+/* Editorial Recessed Paper Lanes */
 .kanban-column {
-    background: var(--surface-color);
-    border-radius: var(--neu-radius-lg);
+    background: var(--surface-subtle);
+    border-radius: var(--radius-xs);
     display: flex;
     flex-direction: column;
-    min-width: 320px;
-    max-height: calc(100vh - 200px);
-    border: none;
-    transition: box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: var(--neu-inset);
+    min-width: 300px;
+    max-height: calc(100vh - 180px);
+    border: var(--rule-hairline);
+    border-top: var(--rule-heavy);
+    transition: border-color 0.15s ease;
 }
 
 .column-header {
-    padding: 16px;
+    padding: 14px 16px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     position: sticky;
     top: 0;
-    background: inherit;
-    border-radius: 16px 16px 0 0;
+    background: var(--surface-subtle);
+    border-bottom: var(--rule-hairline);
     z-index: 10;
 }
 
 .column-header h3 {
     margin: 0;
-    font-size: 1.1rem;
+    font-size: 15px;
     color: var(--text-primary);
     font-weight: 800;
-    letter-spacing: -0.02em;
+    letter-spacing: 0.02em;
 }
 
 .task-count {
-    background: var(--surface-color);
-    color: var(--primary-color);
-    padding: 4px 12px;
-    border-radius: 999px;
-    font-size: 13px;
+    background: var(--ink-dark);
+    color: var(--bg-color);
+    padding: 2px 9px;
+    border-radius: var(--radius-xs);
+    font-family: var(--font-mono);
+    font-size: 12px;
     font-weight: 700;
-    border: none;
-    box-shadow: var(--neu-raised-sm);
 }
 
 .draggable-task-container {
@@ -67,27 +66,29 @@
 }
 
 .kanban-column.drag-over {
-    box-shadow: var(--neu-inset), var(--neu-focus);
+    border-color: var(--primary-color);
+    background: var(--bg-color);
 }
 
 .column-content {
-    padding: 12px 16px 20px;
+    padding: 12px 14px 18px;
     flex: 1;
     overflow-y: auto;
     display: flex;
     flex-direction: column;
-    gap: 16px;
-    min-height: 100px; /* Ensure drop target is always visible */
+    gap: 12px;
+    min-height: 100px;
 }
 
 @media (max-width: 1024px) {
     .kanban-board {
         grid-template-columns: 1fr;
-        gap: 24px;
+        gap: 18px;
         height: auto;
     }
 
     .kanban-column {
+        min-width: 0;
         max-height: none;
     }
 }

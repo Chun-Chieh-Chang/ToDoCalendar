@@ -4,8 +4,8 @@
   "description": "Premium Productivity Calendar & Task Manager",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#ECF0F5",
-  "theme_color": "#3A64C8",
+  "background_color": "#F3EFE6",
+  "theme_color": "#D94E28",
   "icons": [
     {
       "src": "icon-512.png",

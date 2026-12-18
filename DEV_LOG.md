@@ -1,4 +1,14 @@
 
+## [2026-12-18c] Fix Exit System Flow & Narrow-Screen Drawer Navigation
+
+### 原子提交紀錄
+- `fix(nav)`：**RCA** — (1) 「退出系統」在 Web／PWA 環境下呼叫 `window.close()` 必然失敗而僅跳出「請手動關閉分頁」提示，且退出彈窗強迫每次備份、缺少「直接退出」選項、缺少 `.exit-modal*` 樣式與防連點鎖定；(2) 窄螢幕 `<= 768px` 時側邊欄不渲染、底欄 `.mobile-nav` 僅有 5 格，導致「使用說明、設定、使用者資訊、版本、作者署名」完全消失；(3) JS `isMobile`（`<= 768px`）與 CSS `.sidebar { display: none; }`（`<= 1024px`）斷點不一致，導致 `769px–1024px` 形成無導覽列空洞；(4) 桌面端側欄展開時遮罩層不當覆蓋主區。**CAPA** — (1) 「退出系統」改為僅 Electron 桌面版顯示，彈窗補齊 Swiss Editorial 樣式與「匯出數據並退出 / 直接退出 / 取消」三鍵及 `isExiting` 防連點，取消存檔補上明確提示；(2) 統一斷點為 `<= 1024px`，將側邊欄改為窄螢幕 Off-Canvas Drawer，並於 `.mobile-nav` 新增第 6 格「更多」入口，點選項目自動關閉抽屜；(3) 桌面端展開側欄移除全螢幕遮罩；(4) `i18n.ts` 雙語補齊 `exitDirectly` 與 `moreMenu`。**驗證** — `vitest` 86/86、`tsc` 0、`eslint` 0、`vite build` 成功；瀏覽器實測 `375×812`（抽屜開關與開啟設定）、`850×900`（原空洞區恢復導覽）、`1440×900`（側欄無遮罩、Web 隱藏退出系統）均 0 console 錯誤、0 水平溢出。
+
+## [2026-12-18b] Swiss Editorial Design System Overhaul (Replace Neumorphism)
+
+### 原子提交紀錄
+- `feat(ui)`：**目標與設計決策** — 依使用者指定採方案 B，全面以「瑞士國際排版 × 工業技術手冊（Swiss Editorial / Archival Paper）」設計系統取代既有 Soft Neumorphism，不另做多套主題皮膚（維持淺色暖紙 `#F3EFE6` 與深色炭紙 `#161513` 雙模式）。**實作清單** — (1) `index.html` 與 `public/manifest.json` 導入 `Noto Sans TC` + `JetBrains Mono`，更新 PWA 主題色為 `#D94E28`／背景色 `#F3EFE6`；(2) `src/index.css` 全面重寫 Design Tokens（暖紙階層、`1px/2px` 實線系統、銳利微圓角 `2px–4px`、國際橘單一強調色與印刷級低飽和語意色，徹底清除所有 `--neu-*` 變數與模糊陰影）；(3) 同步重構全部 13 支元件樣式檔（`App.css` 同步移除重複側邊欄區塊、`Calendar.css`、`Modal.css`、`TaskCard.css`、`KanbanBoard.css`、`Filter.css`、`TaskForm.css`、`TaskListView.css`、`TaskListModal.css`、`ReminderModal.css`、`Dashboard.css`、`Settings.css`、`AppGuide.css`），導入報頭粗線、等寬數據字體、深色底條（2px 橘線收束）與圓形 Checkbox／今日徽章形狀對比。**驗證** — `vitest` 86/86 全過、`tsc --noEmit` 0 錯誤、`eslint` 0 警告、`vite build` 成功；瀏覽器實測 `1440×900`（淺／深色）、`768×1024`、`375×812` 三視口均 0 console 錯誤、0 水平溢出。
+
 ## [2026-12-18] Swap Import/Export Arrow Icons
 
 ### 原子提交紀錄

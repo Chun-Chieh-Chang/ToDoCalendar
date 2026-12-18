@@ -1,21 +1,22 @@
-/* Raised tray with the active tab pressed in (reference tab bar) */
+/* Segmented Editorial Tab Strip */
 .settings-tabs {
   display: flex;
-  gap: 8px;
-  margin-bottom: 24px;
-  padding: 6px;
-  border-radius: 18px;
-  box-shadow: var(--neu-raised);
+  gap: 0;
+  margin-bottom: 20px;
+  padding: 3px;
+  background: var(--surface-subtle);
+  border: var(--rule-hairline);
+  border-radius: var(--radius-xs);
   overflow-x: auto;
 }
 
 .tab-btn {
   flex: 1;
   justify-content: center;
-  padding: 10px 16px;
+  padding: 9px 14px;
   background: transparent;
-  border: none;
-  border-radius: 14px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-xs);
   color: var(--text-secondary);
   font-size: 14px;
   font-weight: 600;
@@ -24,16 +25,17 @@
   align-items: center;
   gap: 8px;
   white-space: nowrap;
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .tab-btn i {
-  font-size: 18px;
+  font-size: 16px;
 }
 
 .tab-btn.active {
-  color: var(--primary-color);
-  box-shadow: var(--neu-inset);
+  background: var(--ink-dark);
+  color: var(--bg-color);
+  font-weight: 700;
 }
 
 .tab-btn:hover:not(.active) {
@@ -43,23 +45,24 @@
 .settings-content {
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  min-height: 400px;
+  gap: 18px;
+  min-height: 380px;
 }
 
 .tab-pane {
-  animation: slideUp 0.3s ease-out;
+  animation: slideUp 0.2s ease-out;
 }
 
 @keyframes slideUp {
-  from { opacity: 0; transform: translateY(10px); }
+  from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 .data-buttons {
   display: flex;
-  gap: 12px;
+  gap: 10px;
   margin-top: 12px;
+  flex-wrap: wrap;
 }
 
 .data-buttons .btn-secondary {
@@ -68,98 +71,106 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 14px;
+  padding: 12px;
 }
 
 .data-path-info {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: var(--surface-color);
-  padding: 12px;
-  border-radius: 14px;
-  border: none;
-  box-shadow: var(--neu-inset-sm);
-  gap: 16px;
+  background: var(--bg-color);
+  padding: 10px 12px;
+  border-radius: var(--radius-xs);
+  border: var(--rule-hairline);
+  gap: 12px;
 }
 
 .path-text {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 13px;
+  font-family: var(--font-mono);
+  font-size: 12px;
   color: var(--text-secondary);
   word-break: break-all;
   flex: 1;
 }
 
-/* Each group is its own raised card */
+/* Editorial Spec Group */
 .setting-group {
-  padding: 20px;
-  border-radius: var(--neu-radius-lg);
-  box-shadow: var(--neu-raised);
+  padding: 18px;
+  background: var(--surface-color);
+  border: var(--rule-hairline);
+  border-top: var(--rule-heavy);
+  border-radius: var(--radius-xs);
 }
 
 .setting-group h3 {
   margin: 0 0 16px 0;
-  font-size: 16px;
-  font-weight: 700;
+  font-size: 15px;
+  font-weight: 800;
   color: var(--text-primary);
-  letter-spacing: 0.5px;
+  letter-spacing: 0.02em;
 }
 
 .setting-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 16px;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.setting-item:last-child {
+  margin-bottom: 0;
 }
 
 .setting-item label {
   font-size: 14px;
   font-weight: 600;
   color: var(--text-primary);
-  width: 160px;
+  width: 150px;
   flex-shrink: 0;
 }
 
 .setting-item select,
 .setting-item input[type="text"] {
   flex: 1;
-  padding: 12px 14px;
-  border: none;
-  border-radius: 14px;
+  padding: 10px 12px;
+  min-height: 40px;
+  border: var(--rule-hairline);
+  border-radius: var(--radius-xs);
   font-size: 14px;
-  background: var(--surface-color);
+  background: var(--bg-color);
   color: var(--text-primary);
-  box-shadow: var(--neu-inset);
-  transition: box-shadow 0.2s ease;
+  transition: border-color 0.15s ease;
   font-family: inherit;
-  min-width: 200px;
+  min-width: 180px;
 }
 
 .setting-item select:focus,
 .setting-item input[type="text"]:focus {
   outline: none;
-  box-shadow: var(--neu-inset), var(--neu-focus);
+  border-color: var(--border-strong);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
 }
-
-/* .avatar-file-input moved to above rule */
 
 .btn-small {
   padding: 6px 12px !important;
-  font-size: 13px !important;
+  font-family: var(--font-mono);
+  font-size: 12px !important;
+  font-weight: 700;
   min-width: auto !important;
   white-space: nowrap;
   background: var(--surface-color);
   color: var(--text-primary);
-  border: none;
-  border-radius: 12px;
+  border: var(--rule-hairline);
+  border-radius: var(--radius-xs);
   cursor: pointer;
-  box-shadow: var(--neu-raised-sm);
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
-.btn-small:active {
-  box-shadow: var(--neu-inset-sm);
+.btn-small:hover {
+  background: var(--ink-dark);
+  color: var(--bg-color);
+  border-color: var(--ink-dark);
 }
 
 /* User Profile Specifics */
@@ -170,36 +181,34 @@
 }
 
 .profile-role {
-  font-size: 13px;
+  font-family: var(--font-mono);
+  font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
-  color: var(--primary-color);
-  padding: 2px 10px;
-  border-radius: 999px;
-  box-shadow: var(--neu-inset-sm);
+  background: var(--primary-color);
+  color: var(--on-primary);
+  padding: 2px 8px;
+  border-radius: var(--radius-xs);
   width: fit-content;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.06em;
 }
 
 .id-container code {
-  background: var(--surface-color);
-  border: none;
-  padding: 6px 12px;
-  border-radius: 12px;
-  color: var(--primary-color);
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 13px;
+  background: var(--bg-color);
+  border: var(--rule-hairline);
+  padding: 5px 10px;
+  border-radius: var(--radius-xs);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 12px;
   font-weight: 600;
   display: inline-block;
-  box-shadow: var(--neu-inset-sm);
 }
-
-/* .btn-cancel lives in TaskForm.css, .btn-danger in index.css (both global) */
 
 /* 響應式設計 */
 @media (max-width: 768px) {
   .settings-content {
-    gap: 20px;
+    gap: 16px;
   }
 
   .setting-item {
@@ -212,33 +221,25 @@
     width: 100%;
   }
 
-  .setting-item select {
+  .setting-item select,
+  .setting-item input[type="text"] {
     width: 100%;
-    min-width: auto;
+    min-width: 0;
   }
 }
 
 @media (max-width: 480px) {
-  .setting-item label {
-    font-size: 13px;
-  }
-
-  .setting-item select {
-    font-size: 13px;
-    padding: 10px 12px;
-    min-width: 0; /* Override min-width to prevent overflow */
-  }
-
   .btn-cancel,
   .btn-danger {
     width: 100%;
     padding: 12px 16px;
-    font-size: 13px;
   }
 }
 
 .version-info {
-  font-size: 13px;
+  font-family: var(--font-mono);
+  font-size: 12px;
   color: var(--text-secondary);
-  font-weight: 500;
+  font-weight: 600;
+  letter-spacing: 0.04em;
 }

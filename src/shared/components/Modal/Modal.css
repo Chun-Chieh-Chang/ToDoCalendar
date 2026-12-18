@@ -11,30 +11,27 @@
     z-index: 1000;
 }
 
-
 .modal-content {
     background: var(--surface-color);
-    border: none;
+    border: var(--rule-hairline);
+    border-top: 3px solid var(--primary-color);
     box-shadow: var(--modal-shadow);
-    border-radius: var(--neu-radius-lg);
+    border-radius: var(--radius-xs);
     max-width: 600px;
     width: 90%;
     max-height: 90vh;
     overflow: hidden;
 }
 
-
-/* Header sits on the same surface; separated by an engraved groove */
 .modal-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: var(--space-lg) var(--space-xl);
-    border-bottom: none;
-    background: var(--surface-color);
+    padding: 18px 24px;
+    border-bottom: var(--rule-heavy);
+    background: var(--surface-subtle);
     gap: 16px;
     position: relative;
-    box-shadow: 0 2px 0 -1px var(--neu-shadow-light), 0 1px 0 0 var(--neu-shadow-dark);
 }
 
 .modal-title-wrapper {
@@ -44,60 +41,57 @@
 .modal-actions {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
 }
 
 .modal-header h2 {
     margin: 0;
-    font-size: 1.25rem;
-    font-weight: 700;
+    font-size: 1.2rem;
+    font-weight: 800;
     color: var(--text-primary);
+    letter-spacing: -0.01em;
 }
 
 .modal-close {
     background: var(--surface-color);
-    border: none;
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
+    border: var(--rule-hairline);
+    width: 38px;
+    height: 38px;
+    border-radius: var(--radius-xs);
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 1.1rem;
-    color: var(--text-secondary);
-    transition: all 0.2s;
+    color: var(--text-primary);
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     flex-shrink: 0;
-    box-shadow: var(--neu-raised-sm);
 }
 
 .modal-close:hover {
-    color: var(--primary-color);
-    box-shadow: var(--neu-raised);
-}
-
-.modal-close:active {
-    box-shadow: var(--neu-inset-sm);
+    background: var(--ink-dark);
+    color: var(--bg-color);
+    border-color: var(--ink-dark);
 }
 
 .modal-body {
-    padding: 32px; /* Increased padding for better spacing */
+    padding: 24px;
     overflow-y: auto;
-    max-height: calc(90vh - 80px);
+    max-height: calc(90vh - 76px);
 }
 
 /* 響應式 */
 @media (max-width: 768px) {
     .modal-content {
         width: 95%;
-        max-height: 95vh;
+        max-height: 92vh;
     }
 
     .modal-header {
-        padding: 16px 20px;
+        padding: 14px 16px;
     }
 
     .modal-body {
-        padding: 20px;
+        padding: 16px;
     }
 }

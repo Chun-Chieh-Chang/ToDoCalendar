@@ -1,6 +1,6 @@
 /*
  * Calendar Component Styles
- * Based on UI_Improved designs
+ * Swiss Editorial Paper Grid
  */
 
 /* Calendar Container */
@@ -10,24 +10,25 @@
   height: 100%;
 }
 
-/* Weekdays Header */
+/* Weekdays Header — Editorial Column Strip */
 .calendar-weekdays {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  padding: 0 10px;
-  margin-bottom: 16px;
-  padding: 4px 10px;
-  border-radius: 14px;
-  box-shadow: var(--neu-inset-sm);
+  padding: 4px 0;
+  margin-bottom: 10px;
+  background: var(--surface-subtle);
+  border-top: var(--rule-hairline);
+  border-bottom: var(--rule-heavy);
 }
 
 .weekday {
   text-align: center;
-  font-size: 14px;
+  font-family: var(--font-mono);
+  font-size: 13px;
   font-weight: 700;
   color: var(--text-secondary);
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 0.08em;
   padding: 8px 0;
 }
 
@@ -36,52 +37,50 @@
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   grid-template-rows: repeat(5, 1fr);
-  gap: 14px;
+  gap: 8px;
   flex: 1;
 }
 
-/* Day Cell - raised tile */
+/* Day Cell — Crisp Paper Tile */
 .calendar-day {
   background-color: var(--surface-color);
-  border-radius: var(--neu-radius);
-  padding: 12px;
+  border-radius: var(--radius-xs);
+  padding: 10px;
   position: relative;
   display: flex;
   flex-direction: column;
   cursor: pointer;
-  border: none;
-  box-shadow: var(--neu-raised-sm);
-  transition: box-shadow 0.25s ease;
+  border: var(--rule-hairline);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
   min-height: 100px;
   overflow: hidden;
 }
 
 .calendar-day:hover {
-  box-shadow: var(--neu-raised);
+  border-color: var(--border-strong);
+  background-color: var(--bg-color);
 }
 
-.calendar-day:active {
-  box-shadow: var(--neu-inset-sm);
-}
-
-/* Day Number */
+/* Day Number — Monospace Numeral */
 .day-number {
-  font-size: 18px;
+  font-family: var(--font-mono);
+  font-size: 16px;
   font-weight: 700;
   color: var(--text-primary);
-  margin-bottom: 8px;
-  width: 32px;
-  height: 32px;
+  margin-bottom: 6px;
+  width: 30px;
+  height: 30px;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  transition: all 0.2s ease;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 /* Holiday Label */
 .holiday-label {
-  font-size: 13px;
+  font-family: var(--font-mono);
+  font-size: 12px;
   font-weight: 700;
   color: var(--warning-color);
   white-space: nowrap;
@@ -89,22 +88,22 @@
   text-overflow: ellipsis;
   line-height: 1.3;
   margin-bottom: 4px;
-  letter-spacing: 0.3px;
+  letter-spacing: 0.02em;
 }
 
-/* Other Month Days - flush with the surface (no relief) */
+/* Other Month Days — Recessed Archival Tone */
 .calendar-day.other-month {
-  opacity: 0.4;
-  box-shadow: none;
+  opacity: 0.38;
+  background-color: var(--surface-subtle);
   cursor: not-allowed;
 }
 
-.calendar-day.other-month:hover,
-.calendar-day.other-month:active {
-  box-shadow: none;
+.calendar-day.other-month:hover {
+  border-color: var(--border-color);
+  background-color: var(--surface-subtle);
 }
 
-/* Weekend Styling - colour on the numerals only, surface stays neutral */
+/* Weekend Styling — Muted Archival Inks on Numerals Only */
 .calendar-day.is-saturday .day-number,
 .weekday.is-saturday {
   color: var(--success-color);
@@ -115,17 +114,22 @@
   color: var(--danger-color);
 }
 
-/* Today - raised numeral badge */
-.calendar-day.today .day-number {
-  background: var(--primary-gradient);
-  color: var(--on-primary);
-  box-shadow: var(--neu-raised-sm);
+/* Today — International Orange Top Rule + Circular Numeral Contrast */
+.calendar-day.today {
+  border-top: 2px solid var(--primary-color);
 }
 
-/* Selected - "pressed in" cell, the Inset Focus signature */
+.calendar-day.today .day-number {
+  background: var(--primary-color);
+  color: var(--on-primary);
+}
+
+/* Selected — Heavy Ink Frame */
 .calendar-day.selected,
 .calendar-day.selected:hover {
-  box-shadow: var(--neu-inset);
+  border-color: var(--border-strong);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+  background-color: var(--bg-color);
 }
 
 .calendar-day.selected .day-number {
@@ -136,23 +140,24 @@
   color: var(--on-primary);
 }
 
-/* Task Indicator */
+/* Task Indicator — Sharp Monospace Counter Badge */
 .task-indicator {
   position: absolute;
-  bottom: 10px;
-  right: 10px;
-  width: 28px;
-  height: 28px;
-  background: var(--primary-gradient);
-  color: var(--on-primary);
-  border-radius: 50%;
+  top: 8px;
+  right: 8px;
+  min-width: 24px;
+  height: 22px;
+  padding: 0 5px;
+  background: var(--ink-dark);
+  color: var(--bg-color);
+  border-radius: var(--radius-xs);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 13px;
+  font-family: var(--font-mono);
+  font-size: 12px;
   font-weight: 700;
   border: none;
-  box-shadow: var(--neu-raised-sm);
   z-index: 2;
 }
 
@@ -161,42 +166,38 @@
   margin-top: auto;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
   max-height: 60px;
   overflow: hidden;
 }
 
-/* Pill chips pressed into the tile.
+/* Crisp Editorial Task Strip.
  * Invariant: pills MUST stay single-line — .task-preview caps height at 60px
- * (2 pills + 6px gap), so a two-line pill gets clipped mid-glyph. */
+ * (2 pills + 5px gap), so a two-line pill gets clipped mid-glyph. */
 .task-preview-item {
   font-size: 13px;
   line-height: 1.4;
-  padding: 4px 8px;
-  border-radius: 8px;
+  padding: 3px 7px;
+  border-radius: var(--radius-xs);
   font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  border: var(--rule-hairline);
   border-left: 3px solid currentColor;
-  box-shadow: var(--neu-inset-sm);
-  transition: all 0.2s ease;
+  transition: border-color 0.15s ease;
   text-align: left;
   color: var(--text-primary);
-  background-color: var(--surface-color);
+  background-color: var(--bg-color);
 }
 
-/* Task Time — inline prefix so the pill remains a single line */
+/* Task Time — inline monospace prefix so the pill remains a single line */
 .task-time {
-  font-size: 13px;
+  font-family: var(--font-mono);
+  font-size: 12px;
   display: inline;
   margin-right: 6px;
   font-weight: 700;
-}
-
-/* Animations */
-.task-indicator {
-  animation: pulse 2s ease-in-out infinite;
 }
 
 /* ============================================
@@ -204,39 +205,37 @@
    ============================================ */
 @media (max-width: 1024px) {
   .calendar-grid {
-    gap: 10px;
+    gap: 6px;
   }
 
   .calendar-day {
-    min-height: 90px;
-    padding: 10px;
+    min-height: 88px;
+    padding: 8px;
   }
 
   .day-number {
-    font-size: 16px;
-    width: 28px;
-    height: 28px;
+    font-size: 15px;
+    width: 26px;
+    height: 26px;
   }
 }
 
 @media (max-width: 768px) {
   .calendar-weekdays {
-    padding: 0 8px;
-    margin-bottom: 12px;
+    margin-bottom: 8px;
   }
 
   .weekday {
-    font-size: 13px;
+    font-size: 12px;
   }
 
   .calendar-grid {
-    gap: 8px;
+    gap: 5px;
   }
 
   .calendar-day {
-    min-height: 70px;
-    padding: 8px;
-    border-radius: 10px;
+    min-height: 68px;
+    padding: 6px;
   }
 
   .day-number {
@@ -246,37 +245,32 @@
   }
 
   .task-indicator {
-    width: 22px;
-    height: 22px;
-    font-size: 13px;
-    bottom: 6px;
-    right: 6px;
+    min-width: 20px;
+    height: 18px;
+    font-size: 11px;
+    top: 5px;
+    right: 5px;
   }
 
   .task-preview-item {
-    font-size: 13px;
-    padding: 4px 6px;
+    font-size: 12px;
+    padding: 3px 5px;
   }
 }
 
 @media (max-width: 480px) {
-  .calendar-weekdays {
-    padding: 0 4px;
-  }
-
   .weekday {
-    font-size: 13px;
+    font-size: 12px;
     padding: 6px 0;
   }
 
   .calendar-grid {
-    gap: 6px;
+    gap: 4px;
   }
 
   .calendar-day {
-    min-height: 55px;
-    padding: 6px;
-    border-radius: 8px;
+    min-height: 54px;
+    padding: 5px;
   }
 
   .day-number {
@@ -286,10 +280,10 @@
   }
 
   .task-indicator {
-    width: 20px;
-    height: 20px;
-    font-size: 13px;
-    bottom: 4px;
+    min-width: 18px;
+    height: 18px;
+    font-size: 11px;
+    top: 4px;
     right: 4px;
   }
 

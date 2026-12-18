@@ -155,6 +155,8 @@ const App = () => {
   const [showSettings, setShowSettings] = useState(false);
   const [showTaskList, setShowTaskList] = useState(false);
   const [showExitModal, setShowExitModal] = useState(false);
+  const [isExiting, setIsExiting] = useState(false);
+  const isElectron = typeof (window as any).electronAPI !== 'undefined';
 
   // Closing the form always drops the edit target, so a later "Add Task"
   // (or quick add) can never update a previously edited task
@@ -266,12 +268,21 @@ const App = () => {
     });
   };
 
-  // 退出系統與備份
+  // 退出系統與備份（僅 Electron 桌面版）
   const handleExit = () => {
     setShowExitModal(true);
   };
 
+  const confirmExitDirectly = () => {
+    setShowExitModal(false);
+    if (isElectron) {
+      (window as any).electronAPI.quitApp();
+    }
+  };
+
   const confirmExitWithBackup = async () => {
+    if (isExiting) return;
+    setIsExiting(true);
     try {
       const result = await exportDataWithDialog();
       if (result.success) {
@@ -281,15 +292,18 @@ const App = () => {
           alert(`${translate('exportDone')}\n${translate('exitAutoClose')}`);
         }
         setShowExitModal(false);
-        if (typeof (window as any).electronAPI !== 'undefined') {
+        if (isElectron) {
           (window as any).electronAPI.quitApp();
-        } else {
-          window.close();
-          if (!window.closed) alert(translate('closeTabManually'));
         }
+      } else if (result.canceled) {
+        alert(translate('exportCanceled'));
+      } else {
+        alert(translate('exportFailed'));
       }
     } catch (err) {
       alert(`${translate('exportFailed')}: ${err instanceof Error ? err.message : String(err)}`);
+    } finally {
+      setIsExiting(false);
     }
   };
 
@@ -397,13 +411,19 @@ const App = () => {
 
 
 
-  const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
+  // 統一與 App.css @media (max-width: 1024px) 斷點，消除 769-1024px 導覽空洞
+  const [isMobile, setIsMobile] = useState(window.innerWidth <= 1024);
 
   useEffect(() => {
-    const handleResize = () => setIsMobile(window.innerWidth <= 768);
+    const handleResize = () => setIsMobile(window.innerWidth <= 1024);
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
+
+  const handleNavSelect = (view: 'calendar' | 'kanban' | 'tasks' | 'pending' | 'guide' | 'dashboard' | 'all_tasks') => {
+    setActiveView(view);
+    if (isMobile) setShowSidebar(false);
+  };
 
   // 監聽從 AppGuide「立即開始使用」按鈕發送的視圖切換事件
   useEffect(() => {
@@ -431,25 +451,33 @@ const App = () => {
         </button>
       )}
 
-      {/* 側邊欄遮罩層 */}
-      {showSidebar && !isMobile && (
+      {/* 行動端抽屜遮罩層 */}
+      {showSidebar && isMobile && (
         <div className="sidebar-overlay" onClick={toggleSidebar}></div>
       )}
 
-      {/* 左側導航欄 - 預設隱藏，點擊漢堡選單彈出 */}
-      {!isMobile && (
-        <aside className={`sidebar ${!showSidebar ? 'sidebar-hidden' : ''}`}>
+      {/* 左側導航欄 — 桌面為可收合側欄，窄螢幕 (<=1024px) 為滑出抽屜 */}
+      <aside className={`sidebar ${!showSidebar ? 'sidebar-hidden' : ''} ${isMobile && showSidebar ? 'sidebar--drawer-open' : ''}`}>
           <div className="sidebar-top">
             <div className="logo">
               <i className="ri-calendar-todo-fill"></i>
               <span>ToDoCalendar</span>
+              {isMobile && (
+                <button
+                  className="sidebar-drawer-close"
+                  onClick={toggleSidebar}
+                  aria-label={translate('hideSidebar')}
+                >
+                  <i className="ri-close-line"></i>
+                </button>
+              )}
             </div>
 
             <nav className="nav-menu">
               {/* 1. 新增任務 (Primary Action) */}
               <div
                 className="nav-item btn-add-global"
-                onClick={openNewTaskForm}
+                onClick={() => { openNewTaskForm(); if (isMobile) setShowSidebar(false); }}
                 title={translate('addTask')}
               >
                 <div className="tooltip">
@@ -464,7 +492,7 @@ const App = () => {
               {/* 2. 月曆視圖 */}
               <div
                 className={'nav-item ' + (activeView === 'calendar' ? 'active' : '')}
-                onClick={() => setActiveView('calendar')}
+                onClick={() => handleNavSelect('calendar')}
                 title={translate('calendarView')}
               >
                 <div className="tooltip">
@@ -477,7 +505,7 @@ const App = () => {
               {/* 3. 我的任務 */}
               <div
                 className={'nav-item ' + (['tasks', 'pending', 'all_tasks'].includes(activeView) ? 'active' : '')}
-                onClick={() => setActiveView('tasks')}
+                onClick={() => handleNavSelect('tasks')}
                 title={translate('myTasks')}
               >
                 <div className="tooltip">
@@ -490,7 +518,7 @@ const App = () => {
               {/* 4. 看板視圖 */}
               <div
                 className={'nav-item ' + (activeView === 'kanban' ? 'active' : '')}
-                onClick={() => setActiveView('kanban')}
+                onClick={() => handleNavSelect('kanban')}
                 title={translate('kanbanBoard')}
               >
                 <div className="tooltip">
@@ -503,7 +531,7 @@ const App = () => {
               {/* 5. 數據洞察 */}
               <div
                 className={'nav-item ' + (activeView === 'dashboard' ? 'active' : '')}
-                onClick={() => setActiveView('dashboard')}
+                onClick={() => handleNavSelect('dashboard')}
                 title={translate('insights')}
               >
                 <div className="tooltip">
@@ -518,7 +546,7 @@ const App = () => {
               {/* 6. 使用說明 */}
               <div
                 className={'nav-item ' + (activeView === 'guide' ? 'active' : '')}
-                onClick={() => setActiveView('guide')}
+                onClick={() => handleNavSelect('guide')}
                 title={translate('guide')}
               >
                 <div className="tooltip">
@@ -530,28 +558,32 @@ const App = () => {
 
               {/* 7. 系統設定 */}
               <div className="nav-item">
-                <div className="tooltip" onClick={handleOpenSettings} title={translate('settings')}>
+                <div className="tooltip" onClick={() => { handleOpenSettings(); if (isMobile) setShowSidebar(false); }} title={translate('settings')}>
                   <i className="ri-settings-4-line"></i>
                   <span>{translate('settings')}</span>
                   <span className="tooltip-text">{translate('settingsDesc')}</span>
                 </div>
               </div>
 
-              <div className="nav-divider"></div>
+              {isElectron && (
+                <>
+                  <div className="nav-divider"></div>
 
-              {/* 8. 安全退出 */}
-              <div className="nav-item exit-item" onClick={handleExit}>
-                <div className="tooltip" title={translate('exitSystem')}>
-                  <i className="ri-logout-box-r-line"></i>
-                  <span>{translate('exitSystem')}</span>
-                  <span className="tooltip-text">{translate('exitTooltip')}</span>
-                </div>
-              </div>
+                  {/* 8. 安全退出（僅 Electron 桌面版顯示） */}
+                  <div className="nav-item exit-item" onClick={() => { handleExit(); if (isMobile) setShowSidebar(false); }}>
+                    <div className="tooltip" title={translate('exitSystem')}>
+                      <i className="ri-logout-box-r-line"></i>
+                      <span>{translate('exitSystem')}</span>
+                      <span className="tooltip-text">{translate('exitTooltip')}</span>
+                    </div>
+                  </div>
+                </>
+              )}
             </nav>
           </div>
 
           <div className="sidebar-footer">
-            <div className="user-profile" onClick={() => setShowSettings(true)}>
+            <div className="user-profile" onClick={() => { setShowSettings(true); if (isMobile) setShowSidebar(false); }}>
               {state.settings.userAvatar ? (
                 <img src={state.settings.userAvatar} alt="User Avatar" className="avatar" />
               ) : (
@@ -566,8 +598,7 @@ const App = () => {
               {translate('developer')}
             </div>
           </div>
-        </aside>
-      )}
+      </aside>
 
 
       {/* 主內容區域 */}
@@ -747,18 +778,23 @@ const App = () => {
 
       <Modal
         isOpen={showExitModal}
-        onClose={() => setShowExitModal(false)}
+        onClose={() => { if (!isExiting) setShowExitModal(false); }}
         title={translate('exitSystem')}
         className="exit-modal"
       >
         <div className="exit-modal-content">
-          <div className="exit-icon">🚪</div>
+          <div className="exit-icon">
+            <i className="ri-logout-box-r-line"></i>
+          </div>
           <p>{translate('exitModalDesc')}</p>
           <div className="exit-actions">
-            <button className="btn btn-danger" onClick={confirmExitWithBackup}>
-              <i className="ri-download-2-line"></i> {translate('exportAndExit')}
+            <button className="btn btn-primary" onClick={confirmExitWithBackup} disabled={isExiting}>
+              <i className="ri-upload-cloud-2-line"></i> {translate('exportAndExit')}
             </button>
-            <button className="btn btn-secondary" onClick={() => setShowExitModal(false)}>
+            <button className="btn btn-danger" onClick={confirmExitDirectly} disabled={isExiting}>
+              <i className="ri-logout-box-r-line"></i> {translate('exitDirectly')}
+            </button>
+            <button className="btn btn-secondary" onClick={() => setShowExitModal(false)} disabled={isExiting}>
               {translate('cancel')}
             </button>
           </div>
@@ -828,6 +864,17 @@ const App = () => {
           >
             <i className="ri-bar-chart-fill"></i>
             <span>{translate('insights')}</span>
+          </div>
+          <div
+            className={'mobile-nav-item ' + (showSidebar || activeView === 'guide' ? 'active' : '')}
+            onClick={toggleSidebar}
+            role="button"
+            tabIndex={0}
+            aria-label={translate('moreMenu')}
+            onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleSidebar(); } }}
+          >
+            <i className="ri-menu-line"></i>
+            <span>{translate('moreMenu')}</span>
           </div>
         </nav>
       )}

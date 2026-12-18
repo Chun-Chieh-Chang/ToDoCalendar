@@ -108,6 +108,8 @@ export const translations = {
     exitAutoClose: '程式將自動關閉。',
     closeTabManually: '請手動關閉此分頁。',
     exportAndExit: '匯出數據並退出',
+    exitDirectly: '直接退出',
+    moreMenu: '更多',
     saveFailed: '保存失敗',
     dismissError: '關閉錯誤提示',
 
@@ -363,6 +365,8 @@ export const translations = {
     exitAutoClose: 'The app will now close.',
     closeTabManually: 'Please close this tab manually.',
     exportAndExit: 'Export Data & Exit',
+    exitDirectly: 'Exit Directly',
+    moreMenu: 'More',
     saveFailed: 'Failed to save',
     dismissError: 'Dismiss error',
 
