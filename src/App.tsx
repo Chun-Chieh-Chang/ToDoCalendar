@@ -622,10 +622,10 @@ const App = () => {
                 <i className="ri-focus-3-line"></i> {translate('today')}
               </button>
               <button className="action-btn btn-export" onClick={handleExport} title={translate('backupNow')}>
-                <i className="ri-download-cloud-2-line"></i>
+                <i className="ri-upload-cloud-2-line"></i>
               </button>
               <button className="action-btn btn-export btn-restore" onClick={handleImport} title={translate('restoreNow')}>
-                <i className="ri-upload-cloud-2-line"></i>
+                <i className="ri-download-cloud-2-line"></i>
               </button>
             </div>
           </header>

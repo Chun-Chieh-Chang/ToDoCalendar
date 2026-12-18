@@ -162,10 +162,10 @@ const Settings = ({
                 <h3>{t('backupRestore')}</h3>
                 <div className="data-buttons">
                   <button className="btn-secondary" onClick={handleExport}>
-                    <i className="ri-download-cloud-2-line"></i> {t('backupNow')}
+                    <i className="ri-upload-cloud-2-line"></i> {t('backupNow')}
                   </button>
                   <button className="btn-secondary" onClick={handleImport}>
-                    <i className="ri-upload-cloud-2-line"></i> {t('restoreNow')}
+                    <i className="ri-download-cloud-2-line"></i> {t('restoreNow')}
                   </button>
                 </div>
                 {typeof (window as any).electronAPI !== 'undefined' && (

@@ -1,4 +1,9 @@
 
+## [2026-12-18] Swap Import/Export Arrow Icons
+
+### 原子提交紀錄
+- `fix(ui)`：**RCA** — 匯入／匯出按鈕圖示語意顛倒：備份（匯出）使用 `ri-download-cloud-2-line`（向下箭頭），還原（匯入）使用 `ri-upload-cloud-2-line`（向上箭頭），與使用者認知「匯出＝向上備份、匯入＝向下還原」相反。**CAPA** — 交換 `src/App.tsx` 標題列與 `Settings.tsx` 數據頁的兩組圖示：匯出改用 `ri-upload-cloud-2-line`、匯入改用 `ri-download-cloud-2-line`。驗證：lint 0、tsc 0、測試 86/86。
+
 ## [2026-11-28] Local Cleanup Audit (Dead Code & Stale Files)
 
 ### 原子提交紀錄
